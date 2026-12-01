@@ -7,8 +7,9 @@ What a cluster needs, beyond the installer defaults, before these work:
   (Business critical) behind one endpoint, with a router in front.
 - **AI gateway**: a LiteLLM gateway that models can be linked to.
 
-The installer does not set up the endpoint ingress, its certificate, DNS or the auth URL. Do the
-steps below once per environment, then install or upgrade with the values from step 5.
+The installer does not create the endpoint ingress, its certificate, DNS or the route to the auth
+server: do steps 1 to 3 once per environment. On OpenShift it reads the values of step 5 from the
+clusters, so nothing has to be typed into the config. On other Kubernetes set them by hand.
 
 Status of this guide: steps 1 to 4 describe what runs on the OpenShift development clusters, where
 the features were tested end to end. A plain Kubernetes ingress (step 1, option B) and the bundled
@@ -24,6 +25,21 @@ ingress controller (`ingress-nginx.enabled` in the worker chart) were not tested
 
 Each worker cluster has its own `<endpoint-domain>` unless one wildcard domain is routed to all of
 them.
+
+On OpenShift, use these names and the installer finds them without any setting (step 5):
+
+| Name | Use | For a cluster whose apps domain is `apps.edge1.example.com` |
+|---|---|---|
+| `<endpoint-domain>` | `inference.` in place of `apps.` | `inference.edge1.example.com` |
+| `<auth-host>` | `egs-auth.` in front of the apps domain of the controller cluster | `egs-auth.apps.edge1.example.com` |
+
+```bash
+# the apps domain of a cluster
+oc get ingresses.config.openshift.io cluster -o jsonpath='{.spec.domain}{"\n"}'
+```
+
+Other names work too: the installer reads the domain from the wildcard route of step 1 and the
+host from the route of step 3 when they exist.
 
 ## 1. Endpoint ingress on every worker cluster
 
@@ -84,11 +100,13 @@ must trust that CA. Put the CA certificate (PEM, all CAs in one file if the work
 different ones) in a ConfigMap:
 
 ```bash
+kubectl create namespace kubeslice-controller   # only before the first install
 kubectl -n kubeslice-controller create configmap egs-endpoint-ca --from-file=ca.crt=endpoint-ca.crt
 ```
 
-and name it in the values of step 5 (`endpointCAConfigMap`). With a publicly trusted certificate
-skip this and leave those values empty.
+The installer finds a ConfigMap with this name and sets the values of step 5
+(`endpointCAConfigMap`) itself. With another name, set them by hand. With a publicly trusted
+certificate skip this and leave those values empty.
 
 | Without the CA configured | Effect |
 |---|---|
@@ -107,6 +125,10 @@ OpenShift (tested):
 oc -n kubeslice-controller create route edge egs-inference-auth \
   --service=egs-inference-auth-server --port=http --hostname=<auth-host>
 ```
+
+The Service exists once the controller is installed, so create the route after the first run of
+the installer. The installer prints this command with the host name filled in while the route is
+missing. The workers can be installed before the route exists; endpoints answer once it is there.
 
 Other Kubernetes: expose the same Service through an Ingress or a load balancer.
 
@@ -133,9 +155,25 @@ spaces, hyphens or underscores) is recognised.
 
 ## 5. Installer values
 
-Set these in `egs-installer-config.yaml` (the same keys are in `egs-only-config.yaml` and
-`multi-cluster-example.yaml`). They ship with placeholders (`inference.example.com`,
-`egs-auth.example.com`); the installer prints a warning while they are still there.
+The keys are in `egs-installer-config.yaml`, `egs-only-config.yaml` and
+`multi-cluster-example.yaml`. They ship with placeholders (`inference.example.com`,
+`egs-auth.example.com`).
+
+**OpenShift: leave them as shipped.** At the start of a run the installer fills in every value
+that is empty or still a placeholder, writes it into the config file and prints what it used:
+
+| Value | Taken from |
+|---|---|
+| `aiops.predictorIngressDomain` (each worker) | The wildcard route to ingress-nginx on that cluster (step 1). Without one: `inference.` in place of `apps.` in the cluster's apps domain |
+| `aiops.predictorAuthUrl` (each worker) | The route to `egs-inference-auth-server` on the controller cluster (step 3). Without one: `https://egs-auth.<apps domain>/validate` |
+| `kubeslice.apigw.workloadEndpointDomain` | The domain of the worker on the controller cluster, or else of the first worker |
+| `endpointCAConfigMap`, `endpointCAKey` (api-gw and gpr-manager) | A ConfigMap named `egs-endpoint-ca` in the controller namespace, when there is one (step 2) |
+
+A value you set yourself is never changed. The installer also lists what is still missing (a
+wildcard route, the auth route) at the start and again in the summary at the end of the run.
+
+**Other Kubernetes: set them by hand.** The api-gw domain is still taken from the workers, so only
+the worker values are needed. While a value is missing the installer says which one.
 
 | Section | Value | Set to |
 |---|---|---|
@@ -145,8 +183,9 @@ Set these in `egs-installer-config.yaml` (the same keys are in `egs-only-config.
 | each `kubeslice_worker_egs[].inline_values` | `aiops.predictorIngressDomain` | that cluster's `<endpoint-domain>` |
 | each `kubeslice_worker_egs[].inline_values` | `aiops.predictorAuthUrl` | `https://<auth-host>/validate` |
 
-With the quick installer (`install-egs.sh`), run it with `--generate-config` first, edit these
-values in the generated `egs-installer-config.yaml`, then run it again without the flag.
+The quick installer (`install-egs.sh`) runs the same installer, so on OpenShift it needs nothing
+extra. To set values by hand with it, run it with `--generate-config` first, edit the generated
+`egs-installer-config.yaml`, then run it again without the flag.
 
 An existing installation is changed the same way: edit the values and run the installer again; it
 upgrades the releases in place.
