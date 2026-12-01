@@ -1108,6 +1108,16 @@ The generated `egs-installer-config.yaml` provisions these service types (verifi
 
 The script automatically detects and configures:
 
+### Workload Endpoint Settings (OpenShift)
+
+The endpoint domain of every worker, the inference auth URL and the domain used for AI gateway URLs
+are read from the clusters and written into the generated `egs-installer-config.yaml`. The installer
+prints the values it used, and lists what is still to do (a missing wildcard route, the auth route)
+at the start of the run and in the end summary. On other Kubernetes these values are not detected:
+run with `--generate-config`, set them in the generated file, then run again without the flag. The
+endpoint ingress, its certificate and the auth route are set up separately: see
+[Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.md).
+
 ### GPU Nodes Detection
 
 ```bash

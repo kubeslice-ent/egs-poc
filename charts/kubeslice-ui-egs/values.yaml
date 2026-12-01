@@ -321,8 +321,8 @@ kubeslice:
       imageTag: ""
       # ConfigMap in this namespace holding the CA that signs the workers' workload endpoint
       # certificates, and the key inside it [ca.crt]. Needed with a private CA so the api-gw can
-      # ask each model's router which sites are serving; without it the "sites ready" count falls
-      # back to placement status. Empty: no CA is mounted.
+      # ask each model's router which sites are serving; without it the "sites ready" count is
+      # not shown. Empty: no CA is mounted.
       endpointCAConfigMap: ""
       endpointCAKey: ""
     env:
