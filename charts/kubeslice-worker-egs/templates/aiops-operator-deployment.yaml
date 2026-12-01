@@ -122,9 +122,11 @@ spec:
             - name: ENABLE_OPENSHIFT_SCC_BINDING
               value: "{{ include "egs.isOpenShift" . | default "false" }}"
             - name: PREDICTOR_AUTH_URL
-              value: https://inference-auth.saas1.smart-scaler.io/validate
+              value: {{ .Values.aiops.predictorAuthUrl | default "https://inference-auth.saas1.smart-scaler.io/validate" | quote }}
+            - name: EGS_INGRESS_PROXY_TIMEOUT_SECONDS
+              value: {{ .Values.aiops.ingressProxyTimeoutSeconds | quote }}
             - name: PREDICTOR_INGRESS_DOMAIN
-              value: inference.smartscaler.io
+              value: {{ .Values.aiops.predictorIngressDomain | default "inference.smartscaler.io" | quote }}
           livenessProbe:
             httpGet:
               path: /healthz

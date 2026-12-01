@@ -174,6 +174,84 @@ spec:
               value: {{ .Values.egs.CoreApisUrl }}
             - name: GPU_PRICING_REQUIRED
               value: {{ .Values.kubeslice.apigw.gpuPricingRequired | default false | quote }}
+          {{- if .Values.kubeslice.apigw.workloadEndpointDomain }}
+            - name: WORKLOAD_ENDPOINT_DOMAIN
+              value: {{ .Values.kubeslice.apigw.workloadEndpointDomain | quote }}
+          {{- end }}
+          {{- with .Values.kubeslice.apigw.aiGateway }}
+          {{- /* AI gateway knobs: each is set only when its value is, so the defaults stay in the api-gw code.
+                 Numbers from a values file are float64; int64 keeps 1000000 from rendering as 1e+06. */}}
+          {{- if .chart }}
+            - name: LITELLM_CHART
+              value: {{ .chart | quote }}
+          {{- end }}
+          {{- if .chartVersion }}
+            - name: LITELLM_CHART_VERSION
+              value: {{ .chartVersion | quote }}
+          {{- end }}
+          {{- if .imageRepository }}
+            - name: LITELLM_IMAGE_REPOSITORY
+              value: {{ .imageRepository | quote }}
+          {{- end }}
+          {{- if .imageTag }}
+            - name: LITELLM_IMAGE_TAG
+              value: {{ .imageTag | quote }}
+          {{- end }}
+          {{- if .replicas }}
+            - name: LITELLM_REPLICAS
+              value: {{ ternary (int64 .replicas | toString) (toString .replicas) (kindIs "float64" .replicas) | quote }}
+          {{- end }}
+          {{- if .resources }}
+            - name: LITELLM_RESOURCES
+              value: {{ .resources | toJson | quote }}
+          {{- end }}
+          {{- if .trustedCallerSAs }}
+            - name: AI_GATEWAY_TRUSTED_CALLER_SAS
+              value: {{ .trustedCallerSAs | quote }}
+          {{- end }}
+          {{- with .dbStatus }}
+          {{- if .timeoutMs }}
+            - name: AI_GATEWAY_DB_STATUS_TIMEOUT_MS
+              value: {{ ternary (int64 .timeoutMs | toString) (toString .timeoutMs) (kindIs "float64" .timeoutMs) | quote }}
+          {{- end }}
+          {{- if .concurrency }}
+            - name: AI_GATEWAY_DB_STATUS_CONCURRENCY
+              value: {{ ternary (int64 .concurrency | toString) (toString .concurrency) (kindIs "float64" .concurrency) | quote }}
+          {{- end }}
+          {{- if not (kindIs "invalid" .cacheMs) }}
+            - name: AI_GATEWAY_DB_STATUS_CACHE_MS
+              value: {{ ternary (int64 .cacheMs | toString) (toString .cacheMs) (kindIs "float64" .cacheMs) | quote }}
+          {{- end }}
+          {{- end }}
+          {{- end }}
+          {{- with .Values.kubeslice.apigw.vllmRouter }}
+          {{- /* vLLM router knobs for tiered model deployments: each is set only when its value is, so
+                 the defaults stay in the api-gw code. */}}
+          {{- if .chart }}
+            - name: VLLM_ROUTER_CHART
+              value: {{ .chart | quote }}
+          {{- end }}
+          {{- if .chartVersion }}
+            - name: VLLM_ROUTER_CHART_VERSION
+              value: {{ .chartVersion | quote }}
+          {{- end }}
+          {{- if .repoUrl }}
+            - name: VLLM_ROUTER_REPO_URL
+              value: {{ .repoUrl | quote }}
+          {{- end }}
+          {{- if .imageRepository }}
+            - name: VLLM_ROUTER_IMAGE_REPOSITORY
+              value: {{ .imageRepository | quote }}
+          {{- end }}
+          {{- if .imageTag }}
+            - name: VLLM_ROUTER_IMAGE_TAG
+              value: {{ .imageTag | quote }}
+          {{- end }}
+          {{- if .endpointCAConfigMap }}
+            - name: NODE_EXTRA_CA_CERTS
+              value: /etc/egs-endpoint-ca/{{ .endpointCAKey | default "ca.crt" }}
+          {{- end }}
+          {{- end }}
             - name: CONTROLLER_PROMETHEUS_TLS_ENABLED
               value: {{ .Values.egs.ControllerPrometheusTlsEnabled | quote   }}
           {{- if eq .Values.egs.ControllerPrometheusTlsEnabled "true" }}
@@ -209,6 +287,11 @@ spec:
             - mountPath: /app/config/request-limits
               name: kubeslice-api-gw-request-limits
           {{- end }}
+          {{- if (.Values.kubeslice.apigw.vllmRouter | default dict).endpointCAConfigMap }}
+            - mountPath: /etc/egs-endpoint-ca
+              name: egs-endpoint-ca
+              readOnly: true
+          {{- end }}
       {{- if include "global.imagePullSecretsWithFallback" . }}
       imagePullSecrets:
 {{ include "global.imagePullSecretsWithFallback" . | indent 8 }}
@@ -221,6 +304,11 @@ spec:
       serviceAccount: kubeslice-api-gw
       serviceAccountName: kubeslice-api-gw
       volumes:
+      {{- if (.Values.kubeslice.apigw.vllmRouter | default dict).endpointCAConfigMap }}
+        - name: egs-endpoint-ca
+          configMap:
+            name: {{ .Values.kubeslice.apigw.vllmRouter.endpointCAConfigMap | quote }}
+      {{- end }}
         - name: oidc-secrets
           secret:
             secretName: kubeslice-ui-oidc

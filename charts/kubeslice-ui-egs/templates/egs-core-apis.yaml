@@ -157,6 +157,21 @@ spec:
               value: "true"
             - name: EGS_CORE_APIS_EGS_API_GATEWAY_ENDPOINT
               value: "http://kubeslice-api-gw:8080/"
+            - name: EGS_GATEWAY_LINK_KSERVE_ENABLED
+              value: {{ .Values.kubeslice.egsCoreApis.gatewayLinkKServeEnabled | quote }}
+            {{- $gatewayDB := .Values.kubeslice.egsCoreApis.gatewayDatabase | default dict }}
+            {{- range $env := list
+                  (list "GATEWAY_DB_IMAGE" (dig "image" "" $gatewayDB))
+                  (list "GATEWAY_DB_STORAGE" (dig "storage" "" $gatewayDB))
+                  (list "GATEWAY_DB_CPU_REQUEST" (dig "resources" "requests" "cpu" "" $gatewayDB))
+                  (list "GATEWAY_DB_MEMORY_REQUEST" (dig "resources" "requests" "memory" "" $gatewayDB))
+                  (list "GATEWAY_DB_CPU_LIMIT" (dig "resources" "limits" "cpu" "" $gatewayDB))
+                  (list "GATEWAY_DB_MEMORY_LIMIT" (dig "resources" "limits" "memory" "" $gatewayDB)) }}
+            {{- if index $env 1 }}
+            - name: {{ index $env 0 }}
+              value: {{ index $env 1 | toString | quote }}
+            {{- end }}
+            {{- end }}
             - name: DATABASE_ADDR
               {{- if .Values.kubeslice.egsCoreApis.cloudSqlProxy.enabled }}
               value: "127.0.0.1"
