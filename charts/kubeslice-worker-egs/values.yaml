@@ -255,6 +255,11 @@ aiops:
   # nginx proxy read/send timeout in seconds for EGS workload ingresses (streaming responses).
   # Must be a positive integer; the operator falls back to its default otherwise.
   ingressProxyTimeoutSeconds: "300"
+  # Base domain of the workload endpoint and inference endpoint ingresses on this worker cluster.
+  # The api-gw value kubeslice.apigw.workloadEndpointDomain must match it for AI gateways here.
+  predictorIngressDomain: "inference.smartscaler.io"
+  # URL the endpoint ingress calls to validate an API key (the inference auth server /validate).
+  predictorAuthUrl: "https://inference-auth.saas1.smart-scaler.io/validate"
   labels:
     control-plane: aiops-controller-manager
   annotations:

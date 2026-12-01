@@ -194,6 +194,10 @@ egs:
     # Image tag for the gpr-manager
     tag: 1.17.0-SNAPSHOT-a9ac6f9f
     imagePullPolicy: IfNotPresent
+    # ConfigMap in this namespace holding the CA (PEM files) that signs the workers' workload
+    # endpoint certificates. Needed with a private CA: gpr-manager registers linked models with
+    # an AI gateway over the gateway's HTTPS endpoint. Empty: only public CAs are trusted.
+    endpointCAConfigMap: ""
     # Period for checking if there is queue processing needed (in seconds)
     qmgrCheckPeriod: 60
     # Number of times a GPR can be delayed if there is not enough inventory
