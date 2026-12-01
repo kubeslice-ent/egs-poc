@@ -205,7 +205,17 @@ For a model named `llm` whose manifest runs a vLLM engine on a GPU:
   clusters than the profile needs is refused.
 - Only GPU memory and count are checked when choosing a cluster. A node without enough free CPU or
   memory for the engine leaves that replica Pending; the tiles reserve 1 CPU (limit 4).
-- A workload that is not a vLLM engine can only use Business standard and gets no router.
+- A workload that is not a vLLM engine can only use Business standard and gets no router. A vLLM
+  engine installed by a Helm step is not recognised as one.
+- Namespaces: every namespace the model names gets the replica number as a suffix, `-r1` at the
+  first site and `-r2` at the second. The router runs in the namespace of the replica on its own
+  cluster. A model whose manifests use namespace `llm` runs in `llm-r1` (and `llm-r2`).
+- Because the router shares that namespace, a request is refused when one of its objects has a
+  router object's name (`<name>-router`, `<name>-router-config`, `<name>-router-service`,
+  `<name>-deployment-router` and the like), when a Service selects only labels the router's pods
+  carry, or when a Helm release is named like the model.
+- The model is listed as one entry. It shows the model's steps followed by the router's, the GPU
+  request, and one cluster row per site with its GPU request (GPR).
 
 Linked to an AI gateway, the model keeps its router and its own endpoint; the gateway calls the
 router. The served model name is read from the manifest, and the gateway model name defaults to it.

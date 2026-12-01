@@ -83,7 +83,7 @@ backend:
 ui:
   image:
     repository: harbor.saas1.smart-scaler.io/avesha/aveshadev/smart-scaler-ui
-    tag: 3.7.0-SNAPSHOT-62d4c64b
+    tag: 3.7.0-SNAPSHOT-6875c8c6
     pullPolicy: IfNotPresent
   replicas: 1
 
