@@ -31,6 +31,7 @@
 | **⚡ Quick Start 🧪 (Beta)** | [Quick Install Guide](docs/Quick-Install-README.md) | Single-command beta installer with all options |
 | **📋 Configuration** | [Configuration Reference](docs/Configuration-README.md) | Config-based installer detailed reference |
 | **🌐 Multi-Cluster** | [Multi-Cluster Example](multi-cluster-example.yaml) | Complete multi-cluster YAML example |
+| **🚪 Endpoints** | [Workload Endpoints and Service Profiles](docs/Workload-Endpoints-and-Service-Profiles.md) | Endpoint ingress, certificates, auth URL, AI gateway and service profile setup |
 | **📋 Prerequisites** | [Controller Prerequisites](docs/EGS-Controller-Prerequisites.md) | Controller cluster requirements |
 | **📋 Prerequisites** | [Worker Prerequisites](docs/EGS-Worker-Prerequisites.md) | Worker cluster requirements |
 | **🗂️ Setup** | [Namespace Creation](docs/Namespace-Creation-README.md) | Pre-create namespaces script |

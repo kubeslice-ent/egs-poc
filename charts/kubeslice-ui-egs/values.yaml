@@ -253,7 +253,7 @@ kubeslice:
     # Component registry override; other images use global.imageRegistry.
     imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
     image: kubeslice-api-gw-ent-egs
-    tag: 1.19.0-SNAPSHOT-17405aee
+    tag: 1.19.0-SNAPSHOT-1970d400
     pullPolicy: IfNotPresent
     # true: GPU availability fails without the gpu-pricing-config ConfigMap and drops unpriced options.
     gpuPricingRequired: false

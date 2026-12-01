@@ -2904,6 +2904,14 @@ if [ -n "$EGS_INPUT_YAML" ]; then
         parse_yaml "$EGS_INPUT_YAML"
         echo "🔍 Calling validate_paths..."
         validate_paths
+        # The config ships with placeholder endpoint settings; installing with them gives every
+        # workload endpoint and AI gateway a host that does not exist.
+        if grep -qE 'inference\.example\.com|egs-auth\.example\.com' "$EGS_INPUT_YAML"; then
+            echo "⚠️  $EGS_INPUT_YAML still has the placeholder workload endpoint domain or auth URL"
+            echo "    (inference.example.com / egs-auth.example.com). Workload endpoints, service profiles and"
+            echo "    AI gateways will not work until they are set."
+            echo "    See docs/Workload-Endpoints-and-Service-Profiles.md"
+        fi
     else
         echo "❌ yq command not found. Please install yq to use the --input-yaml option."
         exit 1
