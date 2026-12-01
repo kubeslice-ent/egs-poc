@@ -213,6 +213,60 @@ rules:
   - update
   - patch
   - delete
+# AI gateway: GatewayModelRegistration reconciler
+- apiGroups:
+  - gpr.kubeslice.io
+  resources:
+  - gatewaymodelregistrations
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - gpr.kubeslice.io
+  resources:
+  - gatewaymodelregistrations/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - gpr.kubeslice.io
+  resources:
+  - gatewaymodelregistrations/status
+  verbs:
+  - get
+  - patch
+  - update
+# Parity with gpr-manager config/rbac/role.yaml for rules not covered above
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - delete
+- apiGroups:
+  - ""
+  resources:
+  - services/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - worker.kubeslice.io
+  resources:
+  - gpuworkloads/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - worker.kubeslice.io
+  resources:
+  - gpuworkloads/status
+  verbs:
+  - get
+  - patch
+  - update
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole

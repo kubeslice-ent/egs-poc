@@ -123,6 +123,8 @@ spec:
               value: "{{ include "egs.isOpenShift" . | default "false" }}"
             - name: PREDICTOR_AUTH_URL
               value: https://inference-auth.saas1.smart-scaler.io/validate
+            - name: EGS_INGRESS_PROXY_TIMEOUT_SECONDS
+              value: {{ .Values.aiops.ingressProxyTimeoutSeconds | quote }}
             - name: PREDICTOR_INGRESS_DOMAIN
               value: inference.smartscaler.io
           livenessProbe:
