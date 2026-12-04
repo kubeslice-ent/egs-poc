@@ -66,10 +66,13 @@ operator:
     runAsNonRoot: true             # Ensure the container does not run as root
     seccompProfile:
       type: RuntimeDefault
+  # memory limit is a cap, not a reservation: the request (64Mi) is what scheduling reserves.
+  # At start-up the operator loads cluster-wide objects into memory, so larger clusters need more
+  # than 128Mi (OOMKilled seen in the field; ~100Mi steady state on a 3-node lab cluster).
   resources:
     limits:
       cpu: 500m
-      memory: 128Mi
+      memory: 512Mi
     requests:
       cpu: 10m
       memory: 64Mi
