@@ -116,18 +116,26 @@ additional_apps:
               target_label: kubernetes_node
       grafana:
         enabled: true
+        # Admin password: empty makes the chart generate a random one on first install and keep it on
+        # upgrades (Secret prometheus-grafana, key admin-password). To choose your own, pass
+        # --set grafana.adminPassword=... on the Helm command; never put it in this file.
+        adminPassword: ""
         grafana.ini:
           auth:
-            disable_login_form: true
-            disable_signout_menu: true
+            disable_login_form: false # sign-in page on, so admins can sign in and import dashboards
+            disable_signout_menu: false
           auth.anonymous:
-            enabled: true
+            enabled: true # EGS embeds dashboards without a sign-in; anonymous users stay read-only Viewers
             org_role: Viewer
         service:
           type: ClusterIP
         persistence:
-          enabled: true
-          size: 1Gi
+          enabled: true # keep imported dashboards, users and settings across restarts
+          size: 2Gi
+        initChownData:
+          enabled: false # its init container runs as root, which OpenShift rejects; fsGroup 472 already makes the volume writable
+        deploymentStrategy:
+          type: Recreate # ReadWriteOnce volume: the old pod must stop before the new one mounts it
     helm_flags: "--debug"
     verify_install: false
     verify_install_timeout: 600
