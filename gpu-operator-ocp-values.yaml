@@ -1,0 +1,29 @@
+platform:
+  openshift: true               # OpenShift SCCs for the operator and operands
+operator:
+  use_ocp_driver_toolkit: true  # driver built on each node with the OpenShift Driver Toolkit (no entitlement)
+nfd:
+  enabled: false                # NFD comes from the Red Hat NFD Operator (steps 1-2)
+cdi:
+  enabled: true                 # GPUs reach pods through CDI; "nvidia" is not the default CRI-O runtime
+driver:
+  enabled: true                 # driver container, chart default version
+  upgradePolicy:
+    gpuPodDeletion:
+      deleteEmptyDir: true      # GPU pods such as vLLM use emptyDir (/dev/shm, model cache). Without this a driver
+                                # upgrade can't delete them, fails, and leaves the node cordoned on the old driver.
+dcgm:
+  enabled: true                 # standalone DCGM host engine, required by egs-gpu-agent
+validator:
+  plugin:
+    env:
+    - name: WITH_WORKLOAD
+      value: "false"
+daemonsets:
+  tolerations:
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+  - key: kubeslice.io/egs        # EGS taints dedicated GPU nodes kubeslice.io/egs=dedicated-node:NoSchedule
+    operator: Exists
+    effect: NoSchedule
