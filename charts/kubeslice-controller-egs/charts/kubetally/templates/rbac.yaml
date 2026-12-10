@@ -53,7 +53,7 @@ metadata:
   name: kubetally-saas-reader
 rules:
 - apiGroups: ["gpr.kubeslice.io"]
-  resources: ["gpuprovisioningrequests"]
+  resources: ["gpuprovisioningrequests", "workloadplacements"]
   verbs: ["get", "list", "watch"]
 # WorkerSliceGPRs carry per-GPR LLM token usage (status.tokenUsage)
 - apiGroups: ["worker.kubeslice.io"]
