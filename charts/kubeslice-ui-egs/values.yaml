@@ -103,7 +103,7 @@ kubeslice:
     # Component registry override; other images use global.imageRegistry.
     imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
     image: kubeslice-ui-v2-ent-egs
-    tag: 1.19.0-RELEASE-f3957c44
+    tag: 1.19.0-RELEASE-c2a68459
     pullPolicy: IfNotPresent
     service:
       type: ClusterIP
@@ -253,7 +253,7 @@ kubeslice:
     # Component registry override; other images use global.imageRegistry.
     imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
     image: kubeslice-api-gw-ent-egs
-    tag: 1.19.0-SNAPSHOT-45ceb93a
+    tag: 1.19.0-SNAPSHOT-8ff7ba12
     pullPolicy: IfNotPresent
     # true: GPU availability fails without the gpu-pricing-config ConfigMap and drops unpriced options.
     gpuPricingRequired: false
@@ -377,7 +377,7 @@ kubeslice:
     # Component registry override; other images use global.imageRegistry.
     imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
     image: egs-core-apis
-    tag: 1.16.0-SNAPSHOT-53caa4d3
+    tag: 1.16.0-RELEASE-e1ac3bd0
     pullPolicy: IfNotPresent
     # Hugging Face token for inference model downloads. Do not commit; pass with --set at install time.
     inferenceModelToken: ""

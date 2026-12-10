@@ -9,7 +9,7 @@
 backend:
   image:
     repository: harbor.saas1.smart-scaler.io/avesha/aveshadev/smart-scaler-backend
-    tag: 3.4.0-SNAPSHOT-886f6838
+    tag: 3.4.0-SNAPSHOT-d54d1868
     # IfNotPresent: tags are pinned, and Always makes every pod restart depend on the
     # registry being reachable.
     pullPolicy: IfNotPresent
@@ -83,7 +83,7 @@ backend:
 ui:
   image:
     repository: harbor.saas1.smart-scaler.io/avesha/aveshadev/smart-scaler-ui
-    tag: 3.7.0-SNAPSHOT-6875c8c6
+    tag: 3.7.0-SNAPSHOT-775592ca
     pullPolicy: IfNotPresent
   replicas: 1
 

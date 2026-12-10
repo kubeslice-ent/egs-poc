@@ -35,7 +35,7 @@ operator:
   # Component registry override; other images use global.imageRegistry.
   imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
   image: worker-operator-ent-egs
-  tag: 1.19.0-RELEASE-8026ae60
+  tag: 1.19.0-SNAPSHOT-d0947ba3
   pullPolicy: IfNotPresent
   logLevel: INFO
   # Expiration (seconds) for slice-scoped ServiceAccount tokens minted via the TokenRequest API. Default 1 year.
@@ -72,7 +72,7 @@ operator:
   resources:
     limits:
       cpu: 500m
-      memory: 512Mi
+      memory: 1Gi
     requests:
       cpu: 10m
       memory: 64Mi
@@ -239,7 +239,7 @@ aiops:
   # Component registry override; other images use global.imageRegistry.
   imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
   image: kube-aiops-operator
-  tag: 1.18.0-SNAPSHOT-74e4f6ea
+  tag: 1.18.0-SNAPSHOT-4d86c60a
   pullPolicy: IfNotPresent
   logLevel: INFO
   # SNO / compact clusters: don't taint GPU nodes that are also control-plane nodes

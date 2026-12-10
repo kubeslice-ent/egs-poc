@@ -3399,6 +3399,10 @@ spec:
                                             the KV cache in use when read (0-1, e.g.
                                             "0.0204").
                                           type: string
+                                        model:
+                                          description: Model is the model the pod
+                                            serves (vLLM's model_name label).
+                                          type: string
                                         promptTokens:
                                           description: PromptTokens is the number
                                             of input (prefill) tokens processed.
