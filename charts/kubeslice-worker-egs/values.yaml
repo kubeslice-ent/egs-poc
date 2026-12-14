@@ -258,6 +258,13 @@ aiops:
   # nginx proxy read/send timeout in seconds for EGS workload ingresses (streaming responses).
   # Must be a positive integer; the operator falls back to its default otherwise.
   ingressProxyTimeoutSeconds: "300"
+  # Request rate nginx accepts on each EGS workload endpoint, in requests per second per client
+  # address, and the burst allowed on top as a multiple of it (100 and 20: bursts of up to 2000).
+  # Requests over the limit get 429. "0" turns the limit off. When a proxy or route in front of
+  # nginx hides the client address, all clients share the one limit. Applies to existing
+  # endpoints as well, once the operator has restarted.
+  ingressLimitRps: "100"
+  ingressLimitBurstMultiplier: "20"
   # Base domain of the workload endpoint and inference endpoint ingresses on this worker cluster.
   # The api-gw value kubeslice.apigw.workloadEndpointDomain must match it for AI gateways here.
   predictorIngressDomain: "inference.smartscaler.io"

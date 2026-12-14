@@ -125,6 +125,10 @@ spec:
               value: {{ .Values.aiops.predictorAuthUrl | default "https://inference-auth.saas1.smart-scaler.io/validate" | quote }}
             - name: EGS_INGRESS_PROXY_TIMEOUT_SECONDS
               value: {{ .Values.aiops.ingressProxyTimeoutSeconds | quote }}
+            - name: EGS_INGRESS_LIMIT_RPS
+              value: {{ .Values.aiops.ingressLimitRps | toString | quote }}
+            - name: EGS_INGRESS_LIMIT_BURST_MULTIPLIER
+              value: {{ .Values.aiops.ingressLimitBurstMultiplier | toString | quote }}
             - name: PREDICTOR_INGRESS_DOMAIN
               value: {{ .Values.aiops.predictorIngressDomain | default "inference.smartscaler.io" | quote }}
           livenessProbe:

@@ -489,6 +489,7 @@ See the [Configuration Reference](Configuration-README.md#workload-endpoint-ai-g
 | `kubeslice.apigw.vllmRouter.endpointCAConfigMap`, `endpointCAKey` (egs-ui) | CA the EGS API gateway trusts when it asks a model router how many sites are ready |
 | `egs.gprManager.endpointCAConfigMap` (egs-controller) | CA gpr-manager trusts when it registers a model with an AI gateway |
 | `aiops.predictorIngressDomain` (egs-worker) | Base domain of the workload endpoints of that worker cluster |
+| `aiops.ingressLimitRps`, `aiops.ingressLimitBurstMultiplier` (egs-worker) | Request rate limit of the workload endpoints of that worker cluster and its burst multiplier (`100` and `20`). `0` turns it off |
 | `aiops.predictorAuthUrl` (egs-worker) | URL the endpoint ingress of that worker cluster calls to check an API key |
 
 ## 7. Known limitations
