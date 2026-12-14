@@ -225,7 +225,7 @@ router. The served model name is read from the manifest, and the gateway model n
 | What | From | Where |
 |---|---|---|
 | Router Helm chart `vllm/vllm-stack` 0.1.14 | worker clusters | `https://vllm-project.github.io/production-stack` |
-| Router image `lmcache/lmstack-router:v0.1.14` | worker clusters | Docker Hub |
+| Router image `harbor.saas1.smart-scaler.io/smartscaler/egs-ai-gateway-poc:lmstack-router-v0.1.14-egs-failover1-202612140829` (`lmcache/lmstack-router` v0.1.14 with request failover) | worker clusters | `harbor.saas1.smart-scaler.io` |
 | LiteLLM chart and images (AI gateway) | worker clusters | `ghcr.io/berriai` |
 | vLLM engine image `vllm/vllm-openai` | worker clusters | Docker Hub |
 | Model weights | worker clusters | Hugging Face |
