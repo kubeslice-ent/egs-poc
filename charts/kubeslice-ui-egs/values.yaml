@@ -316,9 +316,14 @@ kubeslice:
       chartVersion: ""
       # Helm repository URL for a non-OCI chart [https://vllm-project.github.io/production-stack].
       repoUrl: ""
-      # Router image [lmcache/lmstack-router, v0.1.14]. Another version must keep the same arguments.
-      imageRepository: ""
-      imageTag: ""
+      # Router image. This one is lmcache/lmstack-router v0.1.14 with request failover: a request
+      # that cannot reach one replica (2 s connect timeout) is retried once on another, and the
+      # setting survives the router's config reloads. Empty values fall back to the api-gw's
+      # built-in stock image [lmcache/lmstack-router, v0.1.14], which has no failover. Another
+      # version must keep the same arguments. Routers already deployed keep their image until the
+      # model is redeployed.
+      imageRepository: "harbor.saas1.smart-scaler.io/smartscaler/egs-ai-gateway-poc"
+      imageTag: "lmstack-router-v0.1.14-egs-failover1-202612140829"
       # ConfigMap in this namespace holding the CA that signs the workers' workload endpoint
       # certificates, and the key inside it [ca.crt]. Needed with a private CA so the api-gw can
       # ask each model's router which sites are serving; without it the "sites ready" count is
