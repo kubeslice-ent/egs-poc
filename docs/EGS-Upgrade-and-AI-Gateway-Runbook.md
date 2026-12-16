@@ -16,10 +16,10 @@ This runbook upgrades an existing EGS and EGS Serverless installation, then depl
 
 #### What you need
 
-- EGS installed, and EGS Serverless installed as in the [Smart Scaler App Installation Runbook](Smart-Scaler-App-Installation-Runbook.html), with the values file `~/smart-scaler-run/smart-scaler-values.yaml` from that installation.
+- EGS installed, and EGS Serverless installed as in the [Smart Scaler App Installation Runbook](Smart-Scaler-App-Installation-Runbook.md), with the values file `~/smart-scaler-run/smart-scaler-values.yaml` from that installation.
 - A workstation with `oc`, `helm` 3, `git`, `jq` and `curl`.
 - A cluster-admin kubeconfig for the EGS controller cluster and for every worker cluster.
-- The workload endpoint ingress on every worker cluster, and the route to the inference auth server on the controller cluster. See [Workload endpoints, service profiles and AI gateway: setup](Workload-Endpoints-and-Service-Profiles.html), steps 1 to 3. A cluster on which model endpoints already answer has them.
+- The workload endpoint ingress on every worker cluster, and the route to the inference auth server on the controller cluster. See [Workload endpoints, service profiles and AI gateway: setup](Workload-Endpoints-and-Service-Profiles.md), steps 1 to 3. A cluster on which model endpoints already answer has them.
 - Two worker clusters in the workspace, each with a free GPU of at least 16 GB.
 - Internet access from the worker clusters to `vllm-project.github.io`, Docker Hub, `ghcr.io` and Hugging Face.
 
@@ -481,7 +481,7 @@ A model always has one endpoint URL and one API key. A workload that is not a vL
 
 #### Values set in the upgrade
 
-See the [Configuration Reference](Configuration-README.html#workload-endpoint-ai-gateway-and-model-router-values) for every value.
+See the [Configuration Reference](Configuration-README.md#workload-endpoint-ai-gateway-and-model-router-values) for every value.
 
 | Value | Meaning |
 |---|---|

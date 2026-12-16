@@ -52,7 +52,7 @@ The EGS Worker requires several components to be properly configured before inst
 - For workload endpoints, AI gateways and service profiles: an ingress-nginx controller with a
   wildcard DNS record and certificate for the cluster's endpoint domain, and outbound access to the
   model router and LiteLLM charts and images. See
-  [Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.html), steps 1, 2 and 7
+  [Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.md), steps 1, 2 and 7
 
 ## EGS Installer Configuration
 

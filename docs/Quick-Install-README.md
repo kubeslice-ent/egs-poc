@@ -1116,7 +1116,7 @@ prints the values it used, and lists what is still to do (a missing wildcard rou
 at the start of the run and in the end summary. On other Kubernetes these values are not detected:
 run with `--generate-config`, set them in the generated file, then run again without the flag. The
 endpoint ingress, its certificate and the auth route are set up separately: see
-[Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.html).
+[Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.md).
 
 ### GPU Nodes Detection
 
@@ -1731,7 +1731,7 @@ Copy the output and paste it into the UI login screen.
 - `-a`: Fetch admin token
 - `-u admin`: Username for the admin token
 
-📖 **For detailed token retrieval options:** See **[Slice & Admin Token Guide](Slice-Admin-Token-README.html)**
+📖 **For detailed token retrieval options:** See **[Slice & Admin Token Guide](Slice-Admin-Token-README.md)**
 
 ---
 
@@ -1885,10 +1885,10 @@ curl -fsSL https://repo.egs-poc.avesha.io/install-egs.sh | bash
 
 ## 📚 Related Documentation
 
-- 📋 [EGS License Setup](EGS-License-Setup.html) - How to obtain and configure your license
-- 🛠️ [Full Installation Guide](../README.html#getting-started) - For multi-cluster and advanced setups
-- 📊 [Configuration Documentation](Configuration-README.html) - Detailed configuration options
-- ✅ [Preflight Check](EGS-Preflight-Check-README.html) - Validate your environment before installation
+- 📋 [EGS License Setup](EGS-License-Setup.md) - How to obtain and configure your license
+- 🛠️ [Full Installation Guide](../README.md#getting-started) - For multi-cluster and advanced setups
+- 📊 [Configuration Documentation](Configuration-README.md) - Detailed configuration options
+- ✅ [Preflight Check](EGS-Preflight-Check-README.md) - Validate your environment before installation
 - 🌐 [EGS User Guide](https://docs.avesha.io/documentation/enterprise-egs) - Complete product documentation
 
 ---
