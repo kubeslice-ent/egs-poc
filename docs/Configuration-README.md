@@ -663,7 +663,7 @@ This section provides detailed explanations of all configuration fields availabl
 These are Helm values under `inline_values` of the section named in the first column. They are used
 by workload endpoints (the URL and API key of a deployed workload), AI gateways and service profiles.
 Setup of the endpoint ingress, certificate and auth route is described in
-[Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.html).
+[Workload Endpoints and Service Profiles](Workload-Endpoints-and-Service-Profiles.md).
 
 On OpenShift the installer fills in the first three values, and the CA values when a ConfigMap named
 `egs-endpoint-ca` exists in the controller namespace. It does so only for a value that is empty or
