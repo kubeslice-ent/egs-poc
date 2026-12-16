@@ -97,7 +97,7 @@ kubeslice:
     # Prefix for project namespaces created by KubeSlice
     projectnsPrefix: kubeslice
     # Endpoint for the controller (should be specified if needed)
-    endpoint: "https://34.48.235.27"
+    endpoint: ""
     # Component registry override; other images use global.imageRegistry.
     imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
     # Image name for the KubeSlice controller
