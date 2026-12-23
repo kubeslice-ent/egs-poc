@@ -382,7 +382,7 @@ kubeslice:
     # Component registry override; other images use global.imageRegistry.
     imageRegistry: harbor.saas1.smart-scaler.io/avesha/aveshadev
     image: egs-core-apis
-    tag: 1.16.0-RELEASE-e1ac3bd0
+    tag: 1.16.0-RELEASE-f4f6eb0a
     pullPolicy: IfNotPresent
     # Hugging Face token for inference model downloads. Do not commit; pass with --set at install time.
     inferenceModelToken: ""
